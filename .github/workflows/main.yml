@@ -72,7 +72,7 @@ on:
           - KowSU
           - FinaSU
           - No Root
-          - All (KernelSU-Next + KernelSU + BakaSU)
+          - All (KernelSU-Next + FinaSU + BakaSU)
         default: All (KernelSU-Next + FinaSU + BakaSU)
       use_susfs:
         description: "SUSFS"
