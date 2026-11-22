@@ -32,12 +32,12 @@ on:
           - 6.6.x-android15
           - 6.12.x-android16
           - 6.18.x-android17
-        default: All
+        default: 6.6.x-android15
       os_patch_level:
         description: "Patch date (YYYY-MM), kernel sublevel, lts, or All (no filter)"
         required: true
         type: string
-        default: All
+        default: lts
       page_size:
         description: "ARM64 page size. 16k requires explicitly selecting Kernel Version 6.1.x-android14, 6.6.x-android15 or 6.12.x-android16 (All is rejected)"
         type: choice
@@ -48,11 +48,11 @@ on:
       brand_name:
         description: "Kernel Branding (empty = stock version string)"
         type: string
-        default: Wild
+        default: Ozmo-Wild
       keep_kmi:
         description: "Keep stock KMI generation suffix in kernel version (fix #265)"
         type: boolean
-        default: false
+        default: true
       commit_mode:
         description: "latest = branch tips, verified = audited pins"
         required: false
@@ -73,7 +73,7 @@ on:
           - FinaSU
           - No Root
           - All (KernelSU-Next + KernelSU + BakaSU)
-        default: All (KernelSU-Next + KernelSU + BakaSU)
+        default: All (KernelSU-Next + FinaSU + BakaSU)
       use_susfs:
         description: "SUSFS"
         type: boolean
@@ -113,7 +113,7 @@ on:
       use_perf:
         description: "Performance"
         type: boolean
-        default: false
+        default: true
       use_misc:
         description: 'Misc baseline: OVERLAY_FS, TMPFS_XATTR/POSIX_ACL, KALLSYMS_ALL'
         type: boolean
