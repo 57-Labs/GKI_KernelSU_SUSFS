@@ -474,7 +474,7 @@ jobs:
               ;;
             "All (KernelSU-Next + FinaSU + BakaSU)")
               # Fan out to all three root variants, each with its pinned commit.
-              ROOT_MATRIX="[$(mk_entry next KernelSU-Next "$NEXT_COMMIT" true),$(mk_entry kernelsu KernelSU "$KERNELSU_COMMIT" false),$(mk_entry bakasu BakaSU "$BAKASU_COMMIT" false)]"
+              ROOT_MATRIX="[$(mk_entry next KernelSU-Next "$NEXT_COMMIT" true),$(mk_entry finasu FinaSU "$FINASU_COMMIT" false),$(mk_entry bakasu BakaSU "$BAKASU_COMMIT" false)]"
               echo "root_flavor=" >> "$GITHUB_OUTPUT"
               echo "root_commit=" >> "$GITHUB_OUTPUT"
               ;;
@@ -520,7 +520,7 @@ jobs:
         uses: ./.github/actions/resolve-managers
         with:
           root_flavor: ${{ inputs.root_flavor }}
-          all_flavors: next,kernelsu,bakasu
+          all_flavors: next,finasu,bakasu
           allow_fallback: 'true'
           root_matrix: ${{ steps.resolve.outputs.root_matrix }}
           next_commit: ${{ steps.resolve.outputs.next_base_commit }}
